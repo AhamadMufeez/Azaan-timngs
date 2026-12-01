@@ -153,13 +153,13 @@
     ctx.drawImage(templateImg, 0, 0, BASE, BASE);
   }
 
-  function drawTime(prayerKey, text) {
+    function drawTime(prayerKey, text) {
     const bar = BARS[prayerKey];
-    const cy = (bar.top + bar.bottom) / 2;
+    const cy = bar.top + 71;   // centre of the lower band, directly under the prayer name
     const m = /^(\d{2}:\d{2}) (AM|PM)$/.exec(text);
     const main = m[1], period = m[2];
 
-    const mainSize = 38, periodSize = 20, gap = 7;
+    const mainSize = 40, periodSize = 22, gap = 8;
     ctx.fillStyle = TIME_COLOR;
     ctx.font = '700 ' + periodSize + 'px ' + FONT_FAMILY;
     const periodW = ctx.measureText(period).width;
@@ -167,7 +167,7 @@
     const mainW = ctx.measureText(main).width;
 
     const total = mainW + gap + periodW;
-    const left = TIME_RIGHT_EDGE - total;
+    const left = 268;          // same left edge as the prayer name
 
     ctx.textAlign = 'left';
     ctx.textBaseline = 'alphabetic';
@@ -175,8 +175,8 @@
     ctx.fillText(main, left, cy + mainSize * 0.355);
     ctx.font = '700 ' + periodSize + 'px ' + FONT_FAMILY;
     ctx.fillText(period, left + mainW + gap, cy + mainSize * 0.355);   // shared baseline
-  }
-
+    }
+   
   function drawPill(pill, text) {
     const cx = (pill.x1 + pill.x2) / 2;
     const cy = (pill.y1 + pill.y2) / 2;
