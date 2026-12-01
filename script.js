@@ -229,7 +229,7 @@
     }
 
     const dd = String(g.day).padStart(2, '0');
-    const gregorianText = selFormat.value === 'full' ? dd + '-12-2026' : String(g.day);
+    const gregorianText = selFormat.value === 'full' ? dd + '-12-2026' : dd;
 
     return { ok: true, g, row, times, hijri, gregorianText };
   }
