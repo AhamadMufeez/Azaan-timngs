@@ -120,7 +120,7 @@
   async function loadTemplate() {
     // The poster is embedded as a data URI so the canvas is never "tainted"
     // (browsers block PNG export when an image is loaded from file://).
-    const src = window.POSTER_DATA_URI || 'assets/original-poster.png';
+    const src = window.POSTER_DATA_URI || 'original-poster.png';
     templateImg = await loadImage(src);
   }
 
